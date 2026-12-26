@@ -53,6 +53,7 @@ ipch/
 *.exe
 *.dll
 *.sys
+*.efi
 *.pyd
 
 # CMake
