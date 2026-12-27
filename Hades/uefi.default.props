@@ -2,7 +2,9 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros">
-    <DEP_PATH>$(ProjectDir)dep</DEP_PATH>
+    <!-- Vendor deps live in the sibling hyper-reV checkout (edk2 headers + prebuilt x64\Release EDK libs). -->
+    <!-- Override DEP_PATH here if you vendor them into Hades\dep instead. -->
+    <DEP_PATH Condition="'$(DEP_PATH)'==''">$(ProjectDir)..\..\hyper-reV\vendor</DEP_PATH>
     <EDK_PATH>$(DEP_PATH)\visual-uefi\edk2</EDK_PATH>
     <EDK_BUILD_PATH>$(DEP_PATH)\visual-uefi\EDK-II</EDK_BUILD_PATH>
     <CSTD_PATH>$(DEP_PATH)\cstd</CSTD_PATH>
